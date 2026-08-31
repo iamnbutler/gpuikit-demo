@@ -1,0 +1,58 @@
+name: Deploy web demo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: demos/web
+    steps:
+      - uses: actions/checkout@v4
+
+      # rust-toolchain.toml in demos/web pins nightly + wasm32 target +
+      # rust-src; rustup installs them on first cargo invocation.
+      - name: Install toolchain from rust-toolchain.toml
+        run: rustup show
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: demos/web
+          # build-std artifacts live in target/ too, so the default cache
+          # covers the recompiled std as well.
+
+      - name: Install trunk
+        run: |
+          curl -sSfL https://github.com/trunk-rs/trunk/releases/download/v0.21.14/trunk-x86_64-unknown-linux-gnu.tar.gz \
+            | tar -xzf- -C /usr/local/bin trunk
+          trunk --version
+
+      - name: Build
+        run: trunk build --release --public-url "/gpuikit-demo/"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demos/web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

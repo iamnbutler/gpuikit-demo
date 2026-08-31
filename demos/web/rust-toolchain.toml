@@ -1,0 +1,6 @@
+# Nightly is required: the web build recompiles std with wasm atomics
+# (see .cargo/config.toml's build-std), which is unstable cargo.
+[toolchain]
+channel = "nightly"
+targets = ["wasm32-unknown-unknown"]
+components = ["rust-src", "rustfmt", "clippy"]

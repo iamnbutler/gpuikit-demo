@@ -1,0 +1,35 @@
+# gpuikit running in the browser via WebAssembly.
+#
+# gpui-unofficial ships a web platform layer (gpui-web-gpui-unofficial, wired
+# in through gpui-platform-gpui-unofficial's `cfg(target_family = "wasm")`
+# dependency), rendered with wgpu/WebGPU. This crate follows the recipe from
+# gpui-unofficial's own `crates/gpui-web-gpui-unofficial/examples/hello_web`,
+# but renders gpuikit components instead of raw gpui elements.
+#
+# Build & serve:  trunk serve        (see trunk.toml / rust-toolchain.toml)
+# Native check:   cargo run          (the same main() runs on macOS)
+
+[workspace]
+
+[package]
+name = "gpuikit-web-demo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "gpuikit-web-demo"
+path = "src/main.rs"
+
+[dependencies]
+# From git: crates.io only has gpuikit 0.7, which predates the gpui 1.x pin
+# this demo needs. Cargo.lock pins the exact revision.
+gpuikit = { git = "https://github.com/iamnbutler/gpuikit", branch = "main" }
+gpui = { package = "gpui-unofficial", version = "1.14.2" }
+gpui_platform = { package = "gpui-platform-gpui-unofficial", version = "1.14.2" }
+
+# gpuikit's icons/fonts are served through rust-embed. By default rust-embed
+# reads from disk in debug builds — there is no disk on wasm — so force the
+# assets to be embedded in every profile. Feature unification applies this to
+# gpuikit's own rust-embed use.
+rust-embed = { version = "8.2.0", features = ["debug-embed"] }

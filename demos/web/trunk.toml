@@ -1,0 +1,8 @@
+[serve]
+addresses = ["127.0.0.1"]
+port = 8081
+open = false
+
+# Cross-origin isolation is required for SharedArrayBuffer (wasm threads) and
+# WebGPU. Any static host serving the built dist/ needs these same headers.
+headers = { "Cross-Origin-Embedder-Policy" = "require-corp", "Cross-Origin-Opener-Policy" = "same-origin" }
