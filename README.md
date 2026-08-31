@@ -7,7 +7,7 @@ Demos for [gpuikit](https://github.com/iamnbutler/gpuikit), a UI toolkit for
 
 | Demo | What it shows | Live |
 | --- | --- | --- |
-| [`demos/web`](demos/web) | gpuikit compiled to WebAssembly, rendering with WebGPU in the browser | <https://iamnbutler.github.io/gpuikit-demo/> |
+| [`demos/web`](demos/web) | gpuikit compiled to WebAssembly, rendering with WebGPU in the browser | <https://nate.rip/gpuikit-demo/> |
 
 The web demo is built and deployed to GitHub Pages by
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every push

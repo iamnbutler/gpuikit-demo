@@ -5,7 +5,7 @@ browser, compiled to WebAssembly on top of
 [gpui-unofficial](https://github.com/iamnbutler/gpui-unofficial)'s web
 platform (`gpui-web-gpui-unofficial`, rendered with wgpu/WebGPU).
 
-**Live demo:** <https://iamnbutler.github.io/gpuikit-demo/>
+**Live demo:** <https://nate.rip/gpuikit-demo/>
 
 The recipe follows gpui-unofficial's own
 `crates/gpui-web-gpui-unofficial/examples/hello_web`; this demo swaps the raw
